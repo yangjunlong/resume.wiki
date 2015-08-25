@@ -38,6 +38,28 @@ DOCTYPE不存在或格式不正确会导致文档以混杂模式呈现。
 
 **常见兼容性问题？**
 ```javascript
+1.浏览器默认的margin和padding不同。解决方案是加一个全局的*{margin:0;padding:0;}来统一。
+2.png24位的图片在iE6浏览器上出现背景，解决方案是做成PNG8.也可以引用一段脚本处理.
+3.IE6双边距bug:块属性标签float后，又有横向的margin情况下，在ie6显示margin比设置的大。 
+4.浮动ie产生的双倍距离（IE6双边距问题：在IE6下，如果对元素设置了浮动，
+同时又设置了margin-left或margin-right，margin值会加倍。）
+#box{ float:left; width:10px; margin:0 0 0 100px;} 
+这种情况之下IE会产生20px的距离，解决方案是在float的标签样式控制中加入_display:inline;
+将其转化为行内属性。(_这个符号只有ie6会识别)渐进识别的方式，从总体中逐渐排除局部。
+5.IE下,event对象有x,y属性,但是没有pageX,pageY属性; 
+Firefox下,event对象有pageX,pageY属性,但是没有x,y属性.
+6.事件模型不同，.attachEvent 和 .addEventListener .detachEvent和.removeEventListener
+IE事件模型只支持事件冒泡(Bubbling)不支持事件捕获(Capturing)
+7.阻止浏览器默认行为:w3c调用e.preventDefault(),IE下则window.event.returnValue=false
+8.阻止事件冒泡:在W3C标准里调用e.stopPropagation()，
+而在IE下通过设置window.event.cancelBubble=true来实现。
+9.DOMContentLoaded onreadystatechange  complete
+10.DOMMouseScroll FF onmousewheel   非FF
+11.event.wheelDelta 上滚120 下-120 event.detail     上滚-3   下3  
+12.obj.getCurrentStyle[attr] getComputedStyle(obj,false)[attr]
+13.XMLHttpRequest ActiveXObject('Mircorsoft.XMLHttp')
+14.事件源srcElement||target toElement||relatedTarget
+15.obj.setCapture();只有ie认 obj.releaseCapture();*/
 ```
 
 ## 初级面试题
@@ -72,5 +94,12 @@ alt属性是图片不能加载时在页面显示的提示信息，它会直接�
 title属性是在你鼠标悬停在该图片上时显示一个小提示，鼠标离开就没有了。
 HTML的绝大多数标签都支持title属性，alt只在<IMG>标签里才有。
 ```
+
+## 进阶面试题
+
+## 高阶面试题
+
+## 开放性面试题
+
 ## 参考资料
 //TODO~~ 
