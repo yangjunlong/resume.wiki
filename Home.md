@@ -95,6 +95,86 @@ title属性是在你鼠标悬停在该图片上时显示一个小提示，鼠标
 HTML的绝大多数标签都支持title属性，alt只在<IMG>标签里才有。
 ```
 
+### CSS部分
+**CSS 选择符有哪些？哪些属性可以继承？优先级算法如何计算？**
+```javascript
+1.id选择器（ # myid）
+2.类选择器（.myclassname）
+3.标签选择器（div, h1, p）
+4.相邻选择器（h1 + p）
+5.子选择器（ul > li）
+6.后代选择器（li a）
+7.通配符选择器（ * ）
+8.属性选择器（a[rel = "external"]）
+9.伪类选择器（a: hover, li:nth-child）
+        
+可继承的样式： font-size font-family color, text-indent;
+        
+不可继承的样式：border padding margin width height ;
+        
+优先级就近原则，同权重情况下样式定义最近者为准;
+载入样式以最后载入的定位为准;
+
+优先级为:
+!important >  id > class > tag  
+
+important 比 内联优先级高,但内联比 id 要高
+```
+
+**CSS3新增伪类举例**
+```javascript
+p:first-of-type 选择属于其父元素的首个 <p> 元素的每个 <p> 元素。
+p:last-of-type  选择属于其父元素的最后 <p> 元素的每个 <p> 元素。
+p:only-of-type  选择属于其父元素唯一的 <p> 元素的每个 <p> 元素。
+p:only-child    选择属于其父元素的唯一子元素的每个 <p> 元素。
+p:nth-child(2)  选择属于其父元素的第二个子元素的每个 <p> 元素。
+:enabled  :disabled 控制表单控件的禁用状态。
+:checked        单选框或复选框被选中。
+```
+
+**打开(隐藏)、关闭(显示)一个对象。Style的display以及visibility的参数是什么？**
+```css
+.test {
+	display: block;
+	display: none;
+	visibility: visible;
+	visibility: hidden;
+}
+```
+**DIV+CSS 实现三栏布局，要求中间栏自适应**
+```css
+/*css*/
+html, body {
+	margin: 0;
+	height: 100%;
+}
+.main {
+	height: 100%;
+	margin: 0 210px;
+	background: #ccc;
+}
+.left, .right {
+	width: 200px;
+	height: 100%;
+	background: #fefefe;
+}
+.left {
+	float: left;
+}
+.right {
+	float:right
+}
+```
+```html
+<body>
+    <div class="left"></div>
+    <div class="right"></div>
+    <div class="main"></div>
+</body>
+```
+[详细介绍](http://www.zhangxinxu.com/wordpress/2009/11/%E6%88%91%E7%86%9F%E7%9F%A5%E7%9A%84%E4%B8%89%E7%A7%8D%E4%B8%89%E6%A0%8F%E7%BD%91%E9%A1%B5%E5%AE%BD%E5%BA%A6%E8%87%AA%E9%80%82%E5%BA%94%E5%B8%83%E5%B1%80%E6%96%B9%E6%B3%95/)
+### JavaScript部分
+
 ## 进阶面试题
 
 ## 高阶面试题
