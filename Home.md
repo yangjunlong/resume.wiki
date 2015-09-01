@@ -9,7 +9,15 @@
 
 ## 常见的面试题
 
-**Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?**
+## 目录
+1. [Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?](#Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?)
+2. [什么是闭包(closure)？优缺点？](#什么是闭包(closure)？优缺点？)
+3. [](#)
+4. [](#)
+5. [](#)
+6. [](#)
+
+##### Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?
 ```html
 <!DOCTYPE> 声明位于文档中的最前面，处于 <html> 标签之前。告知浏览器以何种模式来渲染文档。
 
@@ -20,7 +28,7 @@
 DOCTYPE不存在或格式不正确会导致文档以混杂模式呈现。
 ```
 
-**什么是闭包(closure)？优缺点？**
+##### 什么是闭包(closure)？优缺点？
 ```html
 闭包就是在函数内部定义的函数可访问其外部函数的作用域。
 应用闭包场景主要是为了：设计私有的方法和变量。
@@ -29,14 +37,59 @@ DOCTYPE不存在或格式不正确会导致文档以混杂模式呈现。
 闭包的缺点就是常驻内存，会增大内存开销，使用不当很容易造成内存泄露(IE内存泄露问题)。
 ```
 
-**介绍一下css的盒子模型。**
+##### 介绍一下css的盒子模型。
 ```html
 有两种， IE 盒子模型、标准 W3C 盒子模型；IE的content部分包含了 border 和 pading;
 盒模型： 内容(content)、填充(padding)、边界(margin)、 边框(border).
 ```
 ![盒子模型](https://raw.githubusercontent.com/yangjunlong/resume/master/assets/css-box-model.jpg)
 
-**常见兼容性问题？**
+##### CSS3 box-sizing 属性用法。
+```css
+box-sizing 属性允许您以特定的方式定义匹配某个区域的特定元素。
+box-sizing 属性可以为三个值之一：content-box(default)|border-box|padding-box。
+
+content-box：border和padding不计算入width之内
+
+padding-box：padding计算入width内
+
+border-box：border和padding计算入width之内，其实就是怪异模式了~
+
+ie8+浏览器支持content-box和border-box；
+
+ff则支持全部三个值。
+```
+
+##### HTMl5的sessionStorage和localStorage以及cookie
+```javascript
+sessionStorage 用于本地存储一个会话（session）中的数据，这些数据只有在同一个会话中的页面
+才能访问并且当会话结束后数据也随之销毁。
+因此sessionStorage不是一种持久化的本地存储，仅仅是会话级别的存储。
+
+localStorage 用于持久化的本地存储，除非主动删除数据，否则数据是永远不会过期的。
+
+cookie 数据始终在同源的http请求中携带（即使不需要），即cookie在浏览器和服务器间来回传递。
+
+1. web storage和cookie的共同点
+
+都是保存在浏览器端，且同源的。
+
+2. web storage和cookie的区别
+
+Web Storage的概念和cookie相似，区别是它是为了更大容量存储设计的(可达到5M或更大)。
+Cookie的大小是受限的(不超过4K)，并且每次你请求一个新的页面的时候Cookie都会被发送过去，
+这样无形中浪费了带宽，另外cookie还需要指定作用域，不可以跨域调用。
+
+Web Storage不会自动把数据发给服务器，仅在本地保存。
+
+除此之外，Web Storage拥有setItem,getItem,removeItem,clear等方法，
+不像cookie需要前端开发者自己封装setCookie，getCookie。
+
+但是Cookie也是不可以或缺的：Cookie的作用是与服务器进行交互，
+作为HTTP规范的一部分而存在 ，而Web Storage仅仅是为了在本地“存储”数据而生
+```
+
+##### 常见兼容性问题？
 ```javascript
 1.浏览器默认的margin和padding不同。解决方案是加一个全局的*{margin:0;padding:0;}来统一。
 2.png24位的图片在iE6浏览器上出现背景，解决方案是做成PNG8.也可以引用一段脚本处理.
@@ -62,7 +115,7 @@ IE事件模型只支持事件冒泡(Bubbling)不支持事件捕获(Capturing)
 15.obj.setCapture();只有ie认 obj.releaseCapture();*/
 ```
 
-**HTTP Request Headers 和 Response Headers 都有哪些值？**
+##### HTTP Request Headers 和 Response Headers 都有哪些值？
 ```javascript
 Request Headers
 Accept:text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
@@ -88,7 +141,7 @@ Transfer-Encoding:chunked
 Vary:Accept-Encoding
 ```
 
-**http状态码有那些？**
+##### http状态码有那些？
 ```javascript
 100 Continue  继续，一般在发送post请求时，已发送了http header之后服务端将返回此信息，
     表示确认，之后发送具体参数信息
@@ -113,7 +166,7 @@ Vary:Accept-Encoding
 
 ## 初级面试题
 ### HTML部分
-**请谈一下HTML和XHTML的区别。**
+##### 请谈一下HTML和XHTML的区别。
 ```javascript
 主要是对xhtml更规范了
 1. 所有的标记都必须要有一个相应的结束标记
@@ -128,7 +181,7 @@ Vary:Accept-Encoding
 //目前看，这个问题很low了，几乎没有面试官再问这个问题了吧~
 ```
 
-**你知道多少种Doctype文档类型？**
+##### 你知道多少种Doctype文档类型？
 ```javascript
 该标签可声明三种 DTD 类型，分别表示严格版本、过渡版本以及基于框架的 HTML 文档。
 HTML 4.01 规定了三种文档类型：Strict、Transitional 以及 Frameset。
@@ -137,7 +190,7 @@ Standards （标准）模式（也就是严格呈现模式）用于呈现遵循�
 而 Quirks(包容)模式(也就是松散呈现模式或者兼容模式)用于呈现为传统浏览器而设计的网页。
 ```
 
-**<IMG>标签上title与alt属性的区别是什么？**
+##### <IMG>标签上title与alt属性的区别是什么？
 ```javascript
 alt属性是图片不能加载时在页面显示的提示信息，它会直接输出在原本加载图片的地方，
 title属性是在你鼠标悬停在该图片上时显示一个小提示，鼠标离开就没有了。
@@ -145,7 +198,7 @@ HTML的绝大多数标签都支持title属性，alt只在<IMG>标签里才有。
 ```
 
 ### CSS部分
-**CSS 选择符有哪些？哪些属性可以继承？优先级算法如何计算？**
+##### CSS 选择符有哪些？哪些属性可以继承？优先级算法如何计算？
 ```javascript
 1.id选择器（ # myid）
 2.类选择器（.myclassname）
@@ -170,7 +223,7 @@ HTML的绝大多数标签都支持title属性，alt只在<IMG>标签里才有。
 important 比 内联优先级高,但内联比 id 要高
 ```
 
-**CSS3新增伪类举例**
+##### CSS3新增伪类举例
 ```javascript
 p:first-of-type 选择属于其父元素的首个 <p> 元素的每个 <p> 元素。
 p:last-of-type  选择属于其父元素的最后 <p> 元素的每个 <p> 元素。
@@ -181,7 +234,7 @@ p:nth-child(2)  选择属于其父元素的第二个子元素的每个 <p> 元�
 :checked        单选框或复选框被选中。
 ```
 
-**打开(隐藏)、关闭(显示)一个对象。Style的display以及visibility的参数是什么？**
+##### 打开(隐藏)、关闭(显示)一个对象。Style的display以及visibility的参数是什么？
 ```css
 .test {
 	display: block;
@@ -190,7 +243,7 @@ p:nth-child(2)  选择属于其父元素的第二个子元素的每个 <p> 元�
 	visibility: hidden;
 }
 ```
-**DIV+CSS 实现三栏布局，要求中间栏自适应**
+##### DIV+CSS 实现三栏布局，要求中间栏自适应
 ```css
 /*css*/
 html, body {
