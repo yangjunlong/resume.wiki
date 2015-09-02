@@ -10,12 +10,23 @@
 ## 常见的面试题
 
 ## 目录
-1. [Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?](#Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?)
-2. [什么是闭包(closure)？优缺点？](#什么是闭包(closure)？优缺点？)
-3. [](#)
-4. [](#)
-5. [](#)
-6. [](#)
+* [Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?](#user-content-doctype作用-严格模式与混杂模式如何区分它们有何意义)
+* [什么是闭包(closure)？优缺点？](#user-content-什么是闭包closure优缺点)
+* [介绍一下css的盒子模型。](#user-content-介绍一下css的盒子模型)
+* [CSS3 box-sizing 属性用法。](#user-content-css3-box-sizing-属性用法)
+* [HTML5的sessionStorage和localStorage以及cookie](#user-content-html5的sessionStorage和localStorage以及cookie)
+* [常见兼容性问题？](#user-content-常见兼容性问题)
+* [HTTP Request Headers 和 Response Headers 都有哪些值？](#user-content-http-request-headers-和-response-headers-都有哪些值)
+* [http状态码有那些？](#user-content-http状态码有那些)
+* [请谈一下HTML和XHTML的区别。](#user-content-请谈一下html和xhtml的区别)
+* [你知道多少种Doctype文档类型？](#user-content-你知道多少种doctype文档类型)
+* [<IMG>标签上title与alt属性的区别是什么？](#user-content-标签上title与alt属性的区别是什么)
+* [CSS 选择符有哪些？哪些属性可以继承？优先级算法如何计算？](#user-content-css-选择符有哪些哪些属性可以继承优先级算法如何计算)
+* [CSS3新增伪类举例](#user-content-css3新增伪类举例)
+* [CSS3有哪些新属性？](#user-content-css3有哪些新属性)
+* [打开(隐藏)、关闭(显示)一个对象。Style的display以及visibility的参数是什么？](#user-content-打开隐藏关闭显示一个对象style的display以及visibility的参数是什么)
+* [DIV+CSS 实现三栏布局，要求中间栏自适应](#user-content-divcss-实现三栏布局要求中间栏自适应)
+
 
 ##### Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?
 ```html
@@ -60,7 +71,7 @@ ie8+浏览器支持content-box和border-box；
 ff则支持全部三个值。
 ```
 
-##### HTMl5的sessionStorage和localStorage以及cookie
+##### HTML5的sessionStorage和localStorage以及cookie
 ```javascript
 sessionStorage 用于本地存储一个会话（session）中的数据，这些数据只有在同一个会话中的页面
 才能访问并且当会话结束后数据也随之销毁。
@@ -234,6 +245,20 @@ p:nth-child(2)  选择属于其父元素的第二个子元素的每个 <p> 元�
 :checked        单选框或复选框被选中。
 ```
 
+##### CSS3有哪些新属性？
+```javascript
+border-radius //圆角
+box-shadow // 阴影
+text-shadow // 文字特效
+gradient // 线性渐变
+transform // 选装
+transform:rotate(9deg) scale(0.85,0.90) translate(0px,-30px) skew(-9deg,0deg);//旋转,缩放,定位,倾斜
+增加了更多的CSS选择器  多背景 rgba 
+在CSS3中唯一引入的伪元素是::selection.
+media query 媒体查询，多栏布局
+border-image
+```
+
 ##### 打开(隐藏)、关闭(显示)一个对象。Style的display以及visibility的参数是什么？
 ```css
 .test {
@@ -284,4 +309,4 @@ html, body {
 ## 开放性面试题
 
 ## 参考资料
-//TODO~~ 
+[史上最全 前端开发面试问题及答案整理](https://github.com/hawx1993/Front-end-Interview-questions)
