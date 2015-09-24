@@ -26,6 +26,7 @@
 * [CSS3有哪些新属性？](#user-content-css3有哪些新属性)
 * [打开(隐藏)、关闭(显示)一个对象。Style的display以及visibility的参数是什么？](#user-content-打开隐藏关闭显示一个对象style的display以及visibility的参数是什么)
 * [DIV+CSS 实现三栏布局，要求中间栏自适应](#user-content-divcss-实现三栏布局要求中间栏自适应)
+* [javascript中如何判断对象类型](#user-content-javascript中如何判断对象类型)
 
 
 ##### Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?
