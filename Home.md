@@ -304,6 +304,26 @@ html, body {
 
 ## 进阶面试题
 
+##### javascript中如何判断对象类型
+```javascript
+// typeof 判断
+typeof {}; // 'object'
+typeof []; // 'object'
+typeof new Date(); // 'object'
+typeof (new RegExp) // 'object'
+
+// instaceof 判断
+([]) instanceof Array; // true
+({}) instanceof Object; // true
+({}) instanceof RegExp; // false
+(new Date) instanceof Date; // true
+
+// Object.prototype.toString.call([])
+Object.prototype.toString.call({}); // 返回 "[object Object]"
+Object.prototype.toString.call([]); // 返回 "[object Array]"
+Object.prototype.toString.call(/reg/ig); // 返回 "[object RegExp]"
+```
+
 ## 高阶面试题
 
 ## 开放性面试题
