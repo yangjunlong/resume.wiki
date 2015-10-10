@@ -25,10 +25,10 @@
 * [CSS3新增伪类举例](#user-content-css3新增伪类举例)
 * [CSS3有哪些新属性？](#user-content-css3有哪些新属性)
 * [打开(隐藏)、关闭(显示)一个对象。Style的display以及visibility的参数是什么？](#user-content-打开隐藏关闭显示一个对象style的display以及visibility的参数是什么)
-* [创建一段html并返回这段html的dom节点对象](#user-content-创建一段html并返回这段html的dom节点对象)
 * [DIV+CSS 实现三栏布局，要求中间栏自适应](#user-content-divcss-实现三栏布局要求中间栏自适应)
 * [javascript中如何判断对象类型](#user-content-javascript中如何判断对象类型)
-
+* [创建一段html并返回这段html的dom节点对象](#user-content-创建一段html并返回这段html的dom节点对象)
+* [什么是JSONP？原理是什么？](#user-content-什么是jsonp原理是什么)
 
 ##### Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?
 ```html
@@ -334,6 +334,12 @@ typeof (new RegExp) // 'object'
 Object.prototype.toString.call({}); // 返回 "[object Object]"
 Object.prototype.toString.call([]); // 返回 "[object Array]"
 Object.prototype.toString.call(/reg/ig); // 返回 "[object RegExp]"
+```
+
+##### 什么是JSONP？原理是什么？
+```
+JSONP是在javascript中服务调用的一种方式。它仅需简单地通过一个script标签发起HTTP GET请求，
+是实现跨域服务调用一种公认手段。
 ```
 
 ## 高阶面试题
