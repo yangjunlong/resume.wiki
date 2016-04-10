@@ -26,9 +26,14 @@
 * [CSS3有哪些新属性？](#user-content-css3有哪些新属性)
 * [打开(隐藏)、关闭(显示)一个对象。Style的display以及visibility的参数是什么？](#user-content-打开隐藏关闭显示一个对象style的display以及visibility的参数是什么)
 * [DIV+CSS 实现三栏布局，要求中间栏自适应](#user-content-divcss-实现三栏布局要求中间栏自适应)
+* [CSS中link和@import的区别](#user-content-CSS中link和@import的区别)
 * [javascript中如何判断对象类型](#user-content-javascript中如何判断对象类型)
 * [创建一段html并返回这段html的dom节点对象](#user-content-创建一段html并返回这段html的dom节点对象)
 * [什么是JSONP？原理是什么？](#user-content-什么是jsonp原理是什么)
+* [new操作符具体干了什么](#user-content-new操作符具体干了什么)
+* [如何解决跨域问题](#user-content-如何解决跨域问题)
+* [.call() 和 .apply() 的区别和作用](#user-content-.call()-和-.apply()-的区别和作用)
+
 
 ##### Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?
 ```html
@@ -302,6 +307,15 @@ html, body {
 </body>
 ```
 [详细介绍](http://www.zhangxinxu.com/wordpress/2009/11/%E6%88%91%E7%86%9F%E7%9F%A5%E7%9A%84%E4%B8%89%E7%A7%8D%E4%B8%89%E6%A0%8F%E7%BD%91%E9%A1%B5%E5%AE%BD%E5%BA%A6%E8%87%AA%E9%80%82%E5%BA%94%E5%B8%83%E5%B1%80%E6%96%B9%E6%B3%95/)
+
+##### CSS中link和@import的区别
+```
+(1) link属于HTML标签，而@import是CSS提供的; 
+(2) 页面被加载的时，link会同时被加载，而@import引用的CSS会等到页面被加载完再加载;
+(3) import只在IE5以上才能识别，而link是HTML标签，无兼容问题; 
+(4) link方式的样式的权重 高于@import的权重.
+```
+
 ### JavaScript部分
 
 ## 进阶面试题
@@ -340,6 +354,33 @@ Object.prototype.toString.call(/reg/ig); // 返回 "[object RegExp]"
 ```
 JSONP是在javascript中服务调用的一种方式。它仅需简单地通过一个script标签发起HTTP GET请求，
 是实现跨域服务调用一种公认手段。
+```
+
+##### new操作符具体干了什么
+```
+1、创建一个空对象，并且 this 变量引用该对象，同时还继承了该函数的原型。 
+2、属性和方法被加入到 this 引用的对象中。 
+3、新创建的对象由 this 所引用，并且最后隐式的返回 this 。
+
+var obj = {}; 
+obj.__proto__ = Base.prototype; 
+Base.call(obj);
+```
+
+##### 如何解决跨域问题
+```
+jsonp、 document.domain+iframe、window.name、window.postMessage、服务器上设置代理页面 
+jsonp的原理是动态插入script标签 
+跨子域可以采用iframe proxy的方式，支持GET和POST，支持异步POST。缺点是：范围较窄，限定在“跨子域”，而且需要在目标服务器增加额外的文件。 JSONP的方式，支持双向通信。只支持GET。缺点是：不支持POST，同时需要目标服务器在服务端支持。 
+iframe的window.name的方式，支持跨主域。缺点是：不支持POST，不过已经很赞了：） 
+HTML5 postMessage，支持双向通信。缺点是：仅限于HTML5。结合window.name的方式，就很赞了 
+iframe + location.hash的方式跨主域，功能强大，兼容性好，支持跨域的js调用,支持双向通信。缺点是：太复杂，会嵌套太多的iframe，同时数据直接写在url中，数据大小受限而且数据暴露在外。 
+利用Flash跨域，优点是支持强大，相对简单。缺点是：依赖flash，需要在服务器更目录放置crossdomain.xml文件。
+```
+
+##### .call() 和 .apply() 的区别和作用
+```
+作用：动态改变某个类的某个方法的运行环境。(改变this的指向)
 ```
 
 ## 高阶面试题
