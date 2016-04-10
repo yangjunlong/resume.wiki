@@ -32,7 +32,7 @@
 * [什么是JSONP？原理是什么？](#user-content-什么是jsonp原理是什么)
 * [new操作符具体干了什么](#user-content-new操作符具体干了什么)
 * [如何解决跨域问题](#user-content-如何解决跨域问题)
-* [.call() 和 .apply() 的区别和作用](#user-content-.call()-和-.apply()-的区别和作用)
+* [.call() 和 .apply() 的区别和作用](#user-content-call-和-apply-的区别和作用)
 
 
 ##### Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?
