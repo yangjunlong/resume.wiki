@@ -181,6 +181,10 @@ Vary:Accept-Encoding
 500 Internal Server Error  最常见的服务器端错误。
 503 Service Unavailable 服务器端暂时无法处理请求（可能是过载或维护）。
 ```
+##### 列举三种禁止浏览器缓存的头字段，并写出相应的设置值
+Cache-Control : no-cache
+Pragma=no-cache
+Expires = -1
 
 ## 初级面试题
 ### HTML部分
