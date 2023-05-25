@@ -1,3 +1,4 @@
+:toc:
 # 目录
 * [Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?](#user-content-doctype作用严格模式与混杂模式如何区分它们有何意义)
 * [你知道多少种Doctype文档类型？](#user-content-你知道多少种doctype文档类型)
