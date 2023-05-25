@@ -35,24 +35,36 @@
 
 
 ## Doctype作用？严格模式与混杂模式如何区分？它们有何意义？
+<!DOCTYPE html> 声明位于文档中的最前面，处于html标签之前。告知浏览器以何种模式来渲染文档。
 
-- \<!DOCTYPE html\> 声明位于文档中的最前面，处于html 标签之前。告知浏览器以何种模式来渲染文档。
-- 严格模式的排版和 JS 运作模式是以该浏览器支持的最高标准运行。
-- 在混杂模式中，页面以宽松的向后兼容的方式显示。模拟老式浏览器的行为以防止站点无法工作。
-- DOCTYPE不存在或格式不正确会导致文档以混杂模式呈现。
+* *严格模式* 又称标准模式，页面以该浏览器支持的最高标准（W3C标准）运行。
+* *混杂模式* 又称怪异模式或兼容模式，页面以宽松的向后兼容的方式显示，模拟老式浏览器的行为以防止站点无法工作。
+
+_HTML5_ 没有DTD，没有严格模式与混杂模式的区别，HTML5 有相对宽松的语法，已经尽可能大的实现了向后兼容。（ HTML5 没有严格和混杂之分）
+
+DOCTYPE不存在或格式不正确会导致文档以混杂模式呈现。
 
 ## 你知道多少种Doctype文档类型？
 
-该标签可声明三种 DTD 类型，分别表示严格版本、过渡版本以及基于框架的 HTML 文档。
-HTML 4.01 规定了三种文档类型：Strict、Transitional以及 Frameset。
-- Strict: 
- \<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd"\>
-- Transitional：
- \<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" " http://www.w3.org/TR/html4/loose.dtd"\>
-- Frameset：
- \<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" " http://www.w3.org/TR/html4/frameset.dtd"\>
+该标签可声明三种 DTD 类型，分别表示严格版本、过渡版本以及基于框架的 HTML 文档。HTML 4.01 规定了三种文档类型：Strict、Transitional以及 Frameset。
 
-HTML5：\<!DOCTYPE html\>
+*Strict:*
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+```
+*Transitional*
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" " http://www.w3.org/TR/html4/loose.dtd">
+```
+*Frameset*
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" " http://www.w3.org/TR/html4/frameset.dtd">
+```
+
+*HTML5*
+```html
+<!DOCTYPE html>
+```
 
 ## 请谈一下HTML和XHTML的区别。
 
