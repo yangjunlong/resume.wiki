@@ -462,19 +462,20 @@ p.say() // sobird
 ```
 
 ## 如何解决跨域问题
-- JSONP JSONP的方式，支持双向通信。只支持GET。缺点是：不支持POST，同时需要目标服务器在服务端支持
-- CORS
-- 服务代理
-- document.domain+iframe
-- window.name 支持跨主域。缺点是：不支持POST
-- window.postMessage 支持双向通信。缺点是：仅限于HTML5
-- iframe，同时数据直接写在url中，数据大小受限而且数据暴露在外。
-- iframe + location.hash的方式跨主域，功能强大，兼容性好，支持跨域的js调用,支持双向通信。缺点是：太复杂，会嵌套太多的
-- [.line-through] 利用Flash跨域，优点是支持强大，相对简单。缺点是：依赖flash，需要在服务器更目录放置crossdomain.xml文件。
+- *JSONP* 支持双向通信。只支持GET。缺点是：不支持POST，同时需要目标服务器在服务端支持
+- *CORS* 一般公司内部后台项目较为常见
+- *服务代理* Nginx代理
+- *document.domain+iframe* 主域相同
+- *window.name* 支持跨主域。缺点是：不支持POST
+- *window.postMessage* 支持双向通信。缺点是：仅限于HTML5
+- *iframe* 数据直接写在url中，数据大小受限而且数据暴露在外。
+- *iframe + location.hash* 跨主域，功能强大，兼容性好，支持跨域的js调用,支持双向通信。缺点是：太复杂，会嵌套太多的
+- *Flash*，优点是支持强大，相对简单。缺点是：依赖flash，需要在服务器更目录放置crossdomain.xml文件。(浏览器已经不支持Flash)
 
 ## call() 和 apply() 的区别和作用
-*区别：* call和apply的第二个参数不相同，call是若干个参数的列表，apply是一个数组
 *作用：* 动态改变某个类的某个方法的运行环境。(改变this的指向)
+
+*区别：* call和apply的第二个参数不相同，call是若干个参数的列表，apply是一个数组
 
 ### 手写一个apply方法
 ```js
