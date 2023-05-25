@@ -74,38 +74,38 @@ HTML称为超文本标记语言`Hyper Text Markup Language`，是一种标识性
 - XHTML基于可扩展标记语言XML。
 - HTML基于标准通用标记语言SGML。
 ### 语法严格程度
-- `XHTML`元素必须被关闭，空标签也必须被关闭。
-- `XHTML`标签名必须用小写字母。
-- `XHTML`文档必须拥有根元素。
-- `XHTML`标签顺序必须正确。
-- `XHTML`文档要求给所有属性赋一个值，属性值不能简写。
-- `XHTML`要求所有的属性必须用引号""括起来。
-- `XHTML`文档需要把所有<、>、&等特殊符号用编码表示。
-- `XHTML`文档不能在注释内容中使用--。
-- `XHTML`图片必须有说明文字。
-- `XHTML`文档中用id属性代替name属性。
-- `HTML`语法要求比较松散。
+- `XHTML` 元素必须被关闭，空标签也必须被关闭。
+- `XHTML` 标签名必须用小写字母。
+- `XHTML` 文档必须拥有根元素。
+- `XHTML` 标签顺序必须正确。
+- `XHTML` 文档要求给所有属性赋一个值，属性值不能简写。
+- `XHTML` 要求所有的属性必须用引号""括起来。
+- `XHTML` 文档需要把所有<、>、&等特殊符号用编码表示。
+- `XHTML` 文档不能在注释内容中使用--。
+- `XHTML` 图片必须有说明文字。
+- `XHTML` 文档中用id属性代替name属性。
+- `HTML` 语法要求比较松散。
 ### 混合应用
-- `XHTML`可以混合各种XML应用，比如MathML、SVG。
-- `HTML4.0`不能混合其它XML应用，但在HTML5中已可以嵌入MathML、SVG等应用。
+- `XHTML` 可以混合各种XML应用，比如MathML、SVG。
+- `HTML4.0` 不能混合其它XML应用，但在HTML5中已可以嵌入MathML、SVG等应用。
 ### 大小写敏感
-- `XHTML`对大小写敏感，标准的XHTML标签应该使用小写。
-- `HTML`对大小写不敏感。
+- `XHTML` 对大小写敏感，标准的XHTML标签应该使用小写。
+- `HTML` 对大小写不敏感。
 ### 公布时间
-- `XHTML`是2000年W3C公布发行的。
-- `HTML4.01`是1999年W3C推荐标准。
+- `XHTML` 是2000年W3C公布发行的。
+- `HTML4.01` 是1999年W3C推荐标准。
 
 ## <img>标签上title与alt属性的区别是什么？
-alt属性是图片不能加载时在页面显示的提示信息，它会直接输出在原本加载图片的地方，title属性是在你鼠标悬停在该图片上时显示一个小提示，鼠标离开就没有了。HTML的绝大多数标签都支持title属性，alt只在<IMG>标签里才有。
+`alt` 属性是图片不能加载时在页面显示的提示信息，它会直接输出在原本加载图片的地方，`title` 属性是在你鼠标悬停在该图片上时显示一个小提示，鼠标离开就没有了。HTML的绝大多数标签都支持title属性，alt只在<IMG>标签里才有。
 
 
 ## 行内元素有哪些？块级元素有哪些？ 空(void)元素有那些？
 CSS规范规定，每个元素都有display属性，确定该元素的类型，每个元素都有默认的display值，比如div默认display属性值为“block”，成为“块级”元素；span默认display属性值为“inline”，是“行内”元素。
 
-- 行内元素有：`a b span img input select strong`
-- 块级元素有：`div ul ol li dl dt dd h1 h2 h3 h4 h5 h6 p`
-- 知名的空元素：`<br> <hr> <img> <input> <link> <meta> `
-- 少见的空元素：`<area> <base> <col> <command> <embed> <keygen> <param> <source> <track> <wbr>`
+- 行内元素有：a b span img input select strong
+- 块级元素有：div ul ol li dl dt dd h1 h2 h3 h4 h5 h6 p
+- 知名的空元素：<br> <hr> <img> <input> <link> <meta>
+- 少见的空元素：<area> <base> <col> <command> <embed> <keygen> <param> <source> <track> <wbr>
 
 ## 常见浏览器兼容性问题？
 - 浏览器默认的margin和padding不同。解决方案是加一个全局的`*{margin:0;padding:0;}`来统一。
@@ -137,27 +137,23 @@ CSS规范规定，每个元素都有display属性，确定该元素的类型，�
 
 ## 介绍一下css的盒子模型。
 
-有两种， IE盒子模型、标准W3C盒子模型；IE的content部分包含了border和pading;
-盒模型： 内容(content)、填充(padding)、边界(margin)、边框(border)。
+有两种， IE盒子模型、标准W3C盒子模型；IE的content部分包含了border和pading；盒模型包括： 内容(content)、填充(padding)、边界(margin)、边框(border)。
 
-![盒子模型](./assets/css-box-model.jpg)
+image:./assets/css-box-model.jpg[]
 
 ## CSS3 box-sizing 属性用法。
 `box-sizing`属性定义如何计算一个元素的总宽度和总高度，主要设置是否需要加上内边距(padding)和边框(border)等。
 
 > box-sizing: content-box|border-box|inherit;
 
-| 值 | 说明 |
-| -  | - |
-| content-box | 默认值。 边框和内边距的宽度会被增加到最后绘制出来的元素宽度中 |
-| border-box | 设置的边框和内边距的值是包含在 width 内的 |
-| inherit | 规定应从父元素继承 box-sizing 属性的值 |
+- content-box 默认值。 边框和内边距的宽度会被增加到最后绘制出来的元素宽度中
+- border-box 设置的边框和内边距的值是包含在 width 内的
+- inherit 规定应从父元素继承 box-sizing 属性的值
 
 ## HTML5的sessionStorage和localStorage以及cookie，webstorage和cookie的区别
-
-- `sessionStorage`用于本地存储一个会话（session）中的数据，这些数据只有在同一个会话中的页面才能访问并且当会话结束后数据也随之销毁。因此`sessionStorage`不是一种持久化的本地存储，仅仅是会话级别的存储。
-- `localStorage`用于持久化的本地存储，除非主动删除数据，否则数据是永远不会过期的。
-- `cookie`数据始终在同源的http请求中携带（即使不需要），即cookie在浏览器和服务器间来回传递。
+- `sessionStorage` 用于本地存储一个会话（session）中的数据，这些数据只有在同一个会话中的页面才能访问并且当会话结束后数据也随之销毁。因此 `sessionStorage` 不是一种持久化的本地存储，仅仅是会话级别的存储。
+- `localStorage` 用于持久化的本地存储，除非主动删除数据，否则数据是永远不会过期的。
+- `cookie` 数据始终在同源的http请求中携带（即使不需要），即cookie在浏览器和服务器间来回传递。
 
 webstorage和cookie的共同点
 都是保存在浏览器端，且同源的。
@@ -182,6 +178,7 @@ webstorage不会自动把数据发给服务器，仅在本地保存。
 - Host:sobird.me
 - User-Agent:Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 
 (KHTML, like Gecko) Chrome/43.0.2357.134 Safari/537.36
+
 ### Response Header
 - Connection:keep-alive
 - Content-Encoding:gzip
@@ -239,54 +236,48 @@ webstorage不会自动把数据发给服务器，仅在本地保存。
 优先级为：`!important > id > class > tag` !important比内联优先级高，但内联比id要高
 
 ## CSS中长度单位有哪些
-| 单位 | 描述  |
-| - | - |
-| px | 像素(计算机屏幕上的一个点) |
-| % | 百分比 |
-| in | 英寸 |
-| cm | 厘米 |
-| mm | 毫米 |
-| em | em是一个相对单位 1em等于当前的字体尺寸，2em等于当前字体尺寸的两倍 |
-| rem | rem总是相对于根元素 |
-| pt | 磅 1pt等于1/72英寸 |
-| pc | 12点活字 1pc=12pt |
-| ex | 1个ex是一个字体的x-height x-height通常是字体尺寸的一半 |
-| vw | vw是可视区宽度单位。1vw等于可视区宽度的百分之一。vw单位跟百分比很相似，不同的是vw的值对所有的元素都一样，与他们父元素或父元素的宽度无关著作权归作者所有。|
-| vh | vh是可视区高度单位。|
-| vmin | vmin的值是vw和vh中较小的值。|
-| vmax | vmax的值是vw和vh中较大的值。|
+- px 像素(计算机屏幕上的一个点)
+- % 百分比
+- in 英寸
+- cm 厘米
+- mm 毫米
+- em em是一个相对单位 1em等于当前的字体尺寸，2em等于当前字体尺寸的两倍
+- rem rem相对于根元素
+- pt 磅 1pt等于1/72英寸
+- pc 12点活字 1pc=12pt
+- ex 1个ex是一个字体的x-height x-height通常是字体尺寸的一半
+- vw/vh vw是可视区宽度单位。1vw等于可视区宽度的百分之一。vw单位跟百分比很相似，不同的是vw的值对所有的元素都一样，与他们父元素或父元素的宽度无关。
+- vmin/vmax vmin的值是vw和vh中较小(大)的值
 
 ## CSS伪类和伪元素有哪些
 正确的利用伪元素和伪类能够让我们的html结构更清晰合理，也能在一定程度上减少JavaScript对DOM的操作。
 
-| 伪类 | 描述 | CSS |
-| - | - | - |
-| :link | 应用于未被访问过的链接 | 1 |
-| :hover | 应用于鼠标悬停到的元素 | 1 |
-| :visited | 应用于被访问过的链接，与:link互斥 | 1 |
-| :focus | 应用于拥有键盘输入焦点的元素 | 1 |
-| :first-child | 选择某个元素的第一个子元素 | 2 |
-| :last-child | 选择某个元素的最后一个子元素 | 2 |
-| :nth-child() | 选择某个元素的一个或多个特定的子元素 | 2 |
-| :nth-last-child() | 选择某个元素的一个或多个特定的子元素，从这个元素的最后一个子元素开始算 | 2 |
-| :nth-of-type() | 选择指定的元素 | 2 |
-| :nth-last-of-type() | 选择指定的元素，从元素的最后一个开始计算 | 2 |
-| :first-of-type | 选择一个上级元素下的第一个同类子元素 | 3 |
-| :last-of-type | 选择一个上级元素的最后一个同类子元素 | 3 |
-| :only-child | 选择的元素是它的父元素的唯一一个子元素 | 3 |
-| :only-of-type | 选择一个元素是它的上级元素的唯一一个相同类型的子元素 | 3 |
-| :empty | 选择的元素里面没有任何内容 | 3 |
-| :enabled | 选择每个已启动的元素 | 3 |
-| :disabled | 选择每个已禁止的元素 | 3 |
-| :checked | 选择每个被选中的元素 | 3 |
+### 伪类
+:link 应用于未被访问过的链接
+:hover 应用于鼠标悬停到的元素
+:visited 应用于被访问过的链接，与:link互斥
+:focus 应用于拥有键盘输入焦点的元素
+:first-child 选择某个元素的第一个子元素
+:last-child 选择某个元素的最后一个子元素
+:nth-child() 选择某个元素的一个或多个特定的子元素
+:nth-last-child() 选择某个元素的一个或多个特定的子元素，从这个元素的最后一个子元素开始算
+:nth-of-type() 选择指定的元素
+:nth-last-of-type() 选择指定的元素，从元素的最后一个开始计算
+:first-of-type 选择一个上级元素下的第一个同类子元素
+:last-of-type 选择一个上级元素的最后一个同类子元素
+:only-child 选择的元素是它的父元素的唯一一个子元素
+:only-of-type 选择一个元素是它的上级元素的唯一一个相同类型的子元素
+:empty 选择的元素里面没有任何内容
+:enabled 选择每个已启动的元素
+:disabled 选择每个已禁止的元素
+:checked 选择每个被选中的元素
 
-| 伪元素 | 描述 | CSS |
-| - | - | - |
-| :first-letter | 选择元素文本的第一个字（母） | 1 |
-| :first-line | 选择元素文本的第一行 | 1 |
-| :before | 在指定元素的内容前面插入内容 | 2 |
-| :after | 在指定元素的内容后面插入内容 | 2 |
-| :selection | 选择指定元素中被用户选中的内容 | 3 |
+### 伪元素
+:first-letter 选择元素文本的第一个字（母）
+:first-line 选择元素文本的第一行
+:before 在指定元素的内容前面插入内容
+:after 在指定元素的内容后面插入内容
+:selection 选择指定元素中被用户选中的内容
 
 ## CSS3有哪些新属性？
 - border-radius 边框圆角
@@ -323,6 +314,7 @@ webstorage不会自动把数据发给服务器，仅在本地保存。
   visibility: hidden;
 }
 ```
+
 ## DIV+CSS 实现三栏布局，要求中间栏自适应
 ```css
 html, body {
@@ -439,36 +431,71 @@ Object.prototype.toString.call(/reg/ig); // 返回 "[object RegExp]"
 ```
 
 ## 什么是JSONP？原理是什么？
-```
-JSONP是在javascript中服务调用的一种方式。它仅需简单地通过一个script标签发起HTTP GET请求，
-是实现跨域服务调用一种公认手段。
-```
+JSONP是在JavaScript中服务调用的一种方式。通过一个<script>标签发起HTTP GET请求，是实现跨域服务调用一种公认手段。由于<script>可以对跨域资源进行请求，于是可以在页面中动态地append一个<script>并添加src且携带一个callback的url参数，待请求完成后自动调用callback函数。
 
 ## new操作符具体干了什么
-```
-1、创建一个空对象，并且 this 变量引用该对象，同时还继承了该函数的原型。 
-2、属性和方法被加入到 this 引用的对象中。 
-3、新创建的对象由 this 所引用，并且最后隐式的返回 this 。
+- 创建一个空对象，
+- 继承了构造函数的原型
+- 将构造函数this指向该对象，属性和方法被加入到该对象中
+- 根据构造函数返回类型作判断，返回正确的值
 
-var obj = {}; 
-obj.__proto__ = Base.prototype; 
-Base.call(obj);
+```js
+function myNew(func, ...args) {
+  let obj = {};
+  obj.__proto__ = func.prototype;
+  const result = func.apply(obj, args);
+  return result instanceof Object ? result : obj;
+}
+
+// 测试
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+Person.prototype.say = function () {
+  console.log(this.name)
+}
+
+let p = myNew(Person, "sobird", 30)
+console.log(p) // Person {name: "sobird", age: 30}
+p.say() // sobird
 ```
 
 ## 如何解决跨域问题
-```
-jsonp、 document.domain+iframe、window.name、window.postMessage、服务器上设置代理页面 
-jsonp的原理是动态插入script标签 
-跨子域可以采用iframe proxy的方式，支持GET和POST，支持异步POST。缺点是：范围较窄，限定在“跨子域”，而且需要在目标服务器增加额外的文件。 JSONP的方式，支持双向通信。只支持GET。缺点是：不支持POST，同时需要目标服务器在服务端支持。 
-iframe的window.name的方式，支持跨主域。缺点是：不支持POST，不过已经很赞了：） 
-HTML5 postMessage，支持双向通信。缺点是：仅限于HTML5。结合window.name的方式，就很赞了 
-iframe + location.hash的方式跨主域，功能强大，兼容性好，支持跨域的js调用,支持双向通信。缺点是：太复杂，会嵌套太多的iframe，同时数据直接写在url中，数据大小受限而且数据暴露在外。 
-利用Flash跨域，优点是支持强大，相对简单。缺点是：依赖flash，需要在服务器更目录放置crossdomain.xml文件。
-```
+- JSONP JSONP的方式，支持双向通信。只支持GET。缺点是：不支持POST，同时需要目标服务器在服务端支持
+- CORS
+- 服务代理
+- document.domain+iframe
+- window.name 支持跨主域。缺点是：不支持POST
+- window.postMessage 支持双向通信。缺点是：仅限于HTML5
+- iframe，同时数据直接写在url中，数据大小受限而且数据暴露在外。
+- iframe + location.hash的方式跨主域，功能强大，兼容性好，支持跨域的js调用,支持双向通信。缺点是：太复杂，会嵌套太多的
+- [.line-through] 利用Flash跨域，优点是支持强大，相对简单。缺点是：依赖flash，需要在服务器更目录放置crossdomain.xml文件。
 
-## .call() 和 .apply() 的区别和作用
-```
-作用：动态改变某个类的某个方法的运行环境。(改变this的指向)
+## call() 和 apply() 的区别和作用
+*区别：* call和apply的第二个参数不相同，call是若干个参数的列表，apply是一个数组
+*作用：* 动态改变某个类的某个方法的运行环境。(改变this的指向)
+
+### 手写一个apply方法
+```js
+Function.prototype.myApply = function(scope, ...args) {
+  let obj = scope || window;
+  obj.fn = this;
+  let result =  obj.fn(args);
+
+  delete obj.fn;
+  return result;
+}
+
+let person = {
+  name: 'sobird'
+};
+
+function say(some) {
+  return this.name + some;
+}
+
+console.log(say.myApply(person, ' hello')); //
 ```
 
 ### ['1', '2', '3'].map(parseInt)的结果是什么？
