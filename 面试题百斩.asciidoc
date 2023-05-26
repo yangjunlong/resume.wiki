@@ -1,39 +1,5 @@
 :toc:
 
-* [Doctype作用? 严格模式与混杂模式如何区分？它们有何意义?](#user-content-doctype作用严格模式与混杂模式如何区分它们有何意义)
-* [你知道多少种Doctype文档类型？](#user-content-你知道多少种doctype文档类型)
-* [请谈一下HTML和XHTML的区别。](#user-content-请谈一下html和xhtml的区别)
-* [\<IMG\>标签上title与alt属性的区别是什么？](#user-content-标签上title与alt属性的区别是什么)
-* [行内元素有哪些？块级元素有哪些？ 空(void)元素有那些？](#user-content-行内元素有哪些块级元素有哪些-空void元素有那些)
-* [常见浏览器兼容性问题？](#user-content-常见浏览器兼容性问题)
-* [JS数据类型有哪些](#user-content-js数据类型有哪些)
-* [什么是闭包(closure)？优缺点？](#user-content-什么是闭包closure优缺点)
-* [介绍一下css的盒子模型。](#user-content-介绍一下css的盒子模型)
-* [CSS3 box-sizing 属性用法。](#user-content-css3-box-sizing-属性用法)
-* [HTML5的sessionStorage和localStorage以及cookie](#user-content-html5的sessionStorage和localStorage以及cookie)
-* [请列举三种禁止浏览器缓存的头字段，并写出响应的设置值](#user-content-请列举三种禁止浏览器缓存的头字段并写出响应的设置值)
-* [HTTP Request Headers 和 Response Headers 都有哪些值？](#user-content-http-request-headers-和-response-headers-都有哪些值)
-* [http状态码有那些？](#user-content-http状态码有那些)
-* [CSS 选择符有哪些？哪些属性可以继承？优先级算法如何计算？](#user-content-css-选择符有哪些哪些属性可以继承优先级算法如何计算)
-* [CSS中长度单位有哪些](#user-content-css中长度单位有哪些)
-* [CSS伪类和伪元素有哪些](#user-content-css伪类和伪元素有哪些)
-* [CSS3有哪些新属性？](#user-content-css3有哪些新属性)
-* [打开(隐藏)、关闭(显示)一个对象。Style的display以及visibility的参数是什么？](#user-content-打开隐藏关闭显示一个对象style的display以及visibility的参数是什么)
-* [DIV+CSS 实现三栏布局，要求中间栏自适应](#user-content-divcss-实现三栏布局要求中间栏自适应)
-* [CSS实现自适应正方形](#user-content-css实现自适应正方形)
-* [CSS中link和@import的区别](#user-content-css中link和import的区别)
-* [javascript中如何判断对象类型](#user-content-javascript中如何判断对象类型)
-* [创建一段html并返回这段html的dom节点对象](#user-content-创建一段html并返回这段html的dom节点对象)
-* [什么是JSONP？原理是什么？](#user-content-什么是jsonp原理是什么)
-* [new操作符具体干了什么](#user-content-new操作符具体干了什么)
-* [如何解决跨域问题](#user-content-如何解决跨域问题)
-* [.call() 和 .apply() 的区别和作用](#user-content-call-和-apply-的区别和作用)
-* [['1', '2', '3'].map(parseInt)的结果是什么？](#user-content-1-2-3mapparseint的结果是什么)
-* [连等赋值](#uesr-content-连等赋值)
-* [TCP三次握手的过程](#user-content-tcp三次握手的过程)
-* [强缓存与协商缓存的命中和管理](#user-content-强缓存与协商缓存的命中和管理)
-
-
 ## Doctype作用？严格模式与混杂模式如何区分？它们有何意义？
 <!DOCTYPE html> 声明位于文档中的最前面，处于html标签之前。告知浏览器以何种模式来渲染文档。
 
@@ -406,7 +372,7 @@ html, body {
 link属于HTML标签，而@import是CSS提供的；页面被加载的时，link会同时被加载，而@import引用的CSS会等到页面被加载完再加载；import只在IE5以上才能识别，而link是HTML标签，无兼容问题；link方式的样式的权重高于@import的权重.
 
 ## 创建一段html并返回这段html的dom节点对象
-```javascript
+```js
 var html = '<div><span>test</span></div>';
 var tmp = document.createElement('div');
 tmp.innerHTML = html;
@@ -414,8 +380,8 @@ tmp.innerHTML = html;
 var el = tmp.children[0];
 ```
 
-## javascript中如何判断对象类型
-```javascript
+## JavaScript中如何判断对象类型
+```js
 // typeof 判断
 typeof {}; // 'object'
 typeof []; // 'object'
@@ -552,7 +518,7 @@ console.log(b); // {n: 2}
 * 第二次握手：服务端收到数据包后，回传一个TCP报文(SYN=1,ACK=1,seq=y,ack=x+1)，发送完毕后，服务端进入 `SYN_RCVD` 状态。
 * 第三次握手：客户端收到服务端的数据包后，回传一个TCP报文(ACK=1,seq=x+1,ack=y+1)，服务端接收数据包后，再次检查数据，检查完后，三次握手完成，双方建立连接，此时服务端进入 `ESTABLISHED` 状态。
 
-image:./assets/tcp3.png[]
+image:./assets/tcp3.png[width=400]
 
 *三次握手每一次握手可以确认的信息：*
 
@@ -572,7 +538,7 @@ image:./assets/tcp3.png[]
 
 客户端等待了某个固定时间（两个最大段生命周期，2MSL，2 Maximum Segment Lifetime）之后，没有收到服务器端的 ACK ，认为服务器端已经正常关闭连接，于是自己也关闭连接，进入 `CLOSED` 状态。
 
-image:./assets/tcp3.png[]
+image:./assets/tcp3.png[width=400]
 
 ## 强缓存与协商缓存的命中和管理
 
