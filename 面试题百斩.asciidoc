@@ -401,7 +401,7 @@ Object.prototype.toString.call(/reg/ig); // 返回 "[object RegExp]"
 ```
 
 ## 什么是JSONP？原理是什么？
-JSONP是在JavaScript中服务调用的一种方式。通过一个<script>标签发起HTTP GET请求，是实现跨域服务调用一种公认手段。由于<script>可以对跨域资源进行请求，于是可以在页面中动态地append一个<script>并添加src且携带一个callback的url参数，待请求完成后自动调用callback函数。
+JSONP是JavaScript中服务调用的一种方式。通过一个<script>标签发起HTTP GET请求，是实现跨域服务调用一种公认手段。由于<script>可以对跨域资源进行请求，于是可以在页面中动态地append一个<script>并添加src且携带一个callback的url参数，待请求完成后自动调用callback函数。
 
 ## new操作符具体干了什么
 - 创建一个空对象，
@@ -540,44 +540,31 @@ image:./assets/tcp3.png[width=400]
 
 image:./assets/tcp3.png[width=400]
 
-## 强缓存与协商缓存的命中和管理
+### TCP 为什么需要三次握手而不是两次握手
+* 为了实现可靠数据传输，TCP 协议的通信双方，都必须维护一个序列号，以标识发送出去的数据包中，哪些是已经被对方收到的。三次握手的过程即是通信双方相互告知序列号起始值，并确认对方已经收到了序列号起始值的必经步骤。
+* 如果只是两次握手，至多只有连接发起方的起始序列号能被确认，另一方选择的序列号则得不到确认。
 
-* 浏览器加载资源，首先根据资源内的http header来判断是否命中强缓存，如果命中强缓存，则直接从浏览器缓存中读取资源，不会发请求到服务器
+## 强缓存与协商缓存的命中和管理
+* 浏览器加载资源，首先根据资源内的HTTP Request Headers来判断是否命中强缓存，如果命中强缓存，则直接从浏览器缓存中读取资源，不会发请求到服务器
 * 假如强缓存没有命中，浏览器就会发送一个请求到服务器，通过服务器来判断资源是否命中协商缓存，如果命中协商缓存，这个请求就会返回，但服务器不会返回资源，它会告知浏览器，资源没有改变，直接从浏览器缓存中读取资源
 * 强缓存和协商缓存的共同之处在于，两者都从自己浏览器缓存中去加载资源，但是强缓存不发送请求到服务器，而协商缓存则发送请求到服务器
 * 当强缓存，协商缓存都没有命中，直接从服务器加载资源数据
 
-当ctrl+f5强制刷新网页时，直接从服务器中加载，跳过强缓存和协商缓存，而按f5刷新网页时，则跳过强缓存，但是会检查协商缓存
+当 `Ctrl+F5` 强制刷新网页时，直接从服务器中加载，跳过强缓存和协商缓存，而按 `F5` 刷新网页时，则跳过强缓存，但是会检查协商缓存
 
-*强缓存：如何判断命中强缓存？以及强缓存的原理*
+### 强缓存：如何判断命中强缓存？以及强缓存的原理
+当查看返回Http状态为200，并且chrome开发者工具中的network中size显示from cache，即为命中强缓存
 
-当查看返回http状态为200，并且chrome开发者工具中的network中size显示from cache，即为命中强缓存
+强缓存是利用Http中的两个header来实现的：`Expires` 或 `Cache-Control` ，前者使用的是绝对时间，后者是相对时间
 
-强缓存是利用http中的两个header来实现的：Expires或Cache-Control，前者使用的是绝对时间，后者是相对时间
+- Expires：表示资源过期时间的header，由服务器返回，时间格式为GMT，如： `Sat，4 Aug 2018 16:32:33 GMT` 当浏览器第一次请求资源，服务器再返回资源的同时，在response header中加上Expires header。浏览器接受该资源后，将资源连同所有header一起缓存下来，因此强缓存中的header不是服务器返回的，而是从缓存中读取来的，所以返回的status状态自然为200成功，浏览器第二次请求资源时，则从缓存中寻找这个资源，找到后，将它的Expires跟当前的请求时间比较，如果Expires还没过期，则直接读取这个资源，命中缓存，否则不行
 
-Expires：表示资源过期时间的header，由服务器返回，时间格式为GMT，如：Sat，4 Aug 2018 16:32:33 GMT
+- Cache-Control：由于Expires使用的是GMT这种绝对时间，因此在客户端和服务器端时间相差较大时，缓存就容易出问题，Cache-Control是相对时间，如：`Cache-Control：max-age=315360000` Cache-Control的原理和Expires相似，只是在判断有效期是否过期的时候，会将Cache-Control设定的有效期拿出算得资源过期时间，再将资源过期时间与请求时间进行比较
 
-当浏览器第一次请求资源，服务器再返回资源的同时，在response header中加上Expires header。
+### 协商缓存的原理
+假如协商缓存命中，请求响应返回的http状态为304并且会显示一个Not Modified的字符串，这就表明，命中了协商缓存。协商缓存利用的 `Last-Modified，If-Modified-Since` 以及 `ETag、If-None-Match` 这两对Header来管理的。浏览器首次请求资源时，服务器返回资源同时会返回加有Last-Modified的header的response，Last-Modified表示这个资源最后一次修改的时间，再次请求资源时，浏览器则在请求的header中添加If-Modified-Since，它的值是上一次请求中Last-Modified的值。当服务器收到资源请求时，根据浏览器传过来的If-Modified-Since和服务器上的最后修改时间来判断资源是否有变化，没有则返回304，有则正常返回资源内容。
 
-浏览器接受该资源后，将资源连同所有header一起缓存下来，因此强缓存中的header不是服务器返回的，而是从缓存中读取来的，所以返回的status状态自然为200成功
-
-浏览器第二次请求资源时，则从缓存中寻找这个资源，找到后，将它的Expires跟当前的请求时间比较，如果Expires还没过期，则直接读取这个资源，命中缓存，否则不行
-
-Cache-Control：由于Expires使用的是GMT这种绝对时间，因此在客户端和服务器端时间相差较大时，缓存就容易出问题，Cache-Control是相对时间，如：Cache-Control：max-age=315360000
-
-Cache-Control的原理和Expires相似，只是在判断有效期是否过期的时候，会将Cache-Control设定的有效期拿出算得资源过期时间，再将资源过期时间与请求时间进行比较
-
-*协商缓存的原理*
-
-假如协商缓存命中，请求响应返回的http状态为304并且会显示一个Not Modified的字符串，这就表明，命中了协商缓存。
-
-协商缓存利用的Last-Modified，If-Modified-Since以及ETag、If-None-Match这两对Header来管理的
-
-浏览器首次请求资源时，服务器返回资源同时会返回加有Last-Modified的header的response，Last-Modified表示这个资源最后一次修改的时间
-
-再次请求资源时，浏览器则在请求的header中添加If-Modified-Since，它的值是上一次请求中Last-Modified的值。当服务器收到资源请求时，根据浏览器传过来的If-Modified-Since和服务器上的最后修改时间来判断资源是否有变化，没有则返回304，有则正常返回资源内容。
-
-ETag、If-None-Match与Last-Modified，If-Modified-Since的原理类似，只是ETag是一个随机的唯一标识，而不是时间，只要资源有变化这个标识就不同
+`ETag、If-None-Match` 与 `Last-Modified，If-Modified-Since` 的原理类似，只是ETag是一个随机的唯一标识，而不是时间，只要资源有变化这个标识就不同
 
 ## 有哪些触屏事件？
 touchstart touchmove touchend touchcancel
@@ -600,8 +587,12 @@ touchstart touchmove touchend touchcancel
 ```
 
 ## var let const 声明变量的区别
-var 存在**变量提升**，即变量可以在声明之前使用，值为undefined
-```
+- var 存在**变量提升**，即变量可以在声明之前使用，值为undefined，可重复声明。
+- let 是用于替代var来声明变量的。不存在 *变量提升*
+- const 用来声明常量，一旦声明就必须立即初始化 (var let 声明变量后，还可以重新赋值，const不能重新赋值，但对于引用类型的数据，可以在不重新赋值的情况下修改它的值)
+
+### 变量提升
+```js
 function foo() {
   console.log(a);
   var a = 1;
@@ -629,21 +620,22 @@ function f() {
 
 f(); // undefined
 ```
-```
-var foo = 1;
 
+```js
+var foo = 1;
 function foo() {console.log(1)}
 console.log(foo);
 
 // 它实际的执行顺序是
 var foo;
 foo = function(){console.log(1)};
-foo = 1;
-// 所以foo的值为1
+foo = 1; // 所以foo的值为1
 ```
 
-let 声明的变量只在它所在的代码块有效
-```
+### 块级作用域
+let const 声明的变量只在它所在的代码块有效
+
+```js
 let a = 1;
 console.log(window.a); // undefined
 
@@ -657,7 +649,7 @@ for (let i = 0; i < 3; i++) {
 ```
 
 let 不存在变量提升
-```
+```js
 // var 的情况
 console.log(foo); // 输出undefined
 var foo = 2;
@@ -666,9 +658,10 @@ var foo = 2;
 console.log(bar); // 报错ReferenceError
 let bar = 2;
 ```
-let 存在暂时性死区
-```
-// 只要块级作用域内存在let命令，它所声明的变量就“绑定”（binding）这个区域，不再受外部的影响。
+### 暂时性死区
+只要块级作用域内存在let和const，它所声明的变量就“绑定”（binding）这个区域，不再受外部的影响。
+
+```js
 var tmp = 123;
 
 if (true) {
@@ -680,18 +673,10 @@ if (true) {
 typeof x; // ReferenceError
 let x;
 
-// 下面x = y时y还未被声明，属于“死区”
+// 下面 x = y 时 y还未被声明，属于“死区”
 function bar(x = y, y = 2) {
   return [x, y];
 }
 
 bar(); // 报错
 ```
-
-let 不可重复声明
-
-
-const 一旦声明就必须立即初始化
-const 的作用域与let命令相同，只在声明的块级作用域内有效
-const 声明的常量不存在提升，存在暂时性死区，只能在声明的位置后面使用
-const 不可重复声明
