@@ -1,34 +1,30 @@
-# 目录
-* [扁平化数组]()
+:toc:
 
-## 扁平化数组
-> 将数组 [1, [2, [3, [4]], 5]] 转化为 [1, 2, 3, 4, 5]
+## 扁平化嵌套数组
+将数组 [1, [2, [3, [4]], 5]] 转化为 [1, 2, 3, 4, 5]
 
-#### 递归
-递归是首选思路，一般人都会想到这个方法，但如果此题只是考察递归的话，是不会这么出题的。
-
-```
-function flatten (arr) {
-  var result = [];
-  (function(arr) {
-    var self = arguments.callee;
-    arr.forEach(function(item) {
-      // Array.isArray(item)
-      if(item instanceof Array) {
-        self(item);
-      } else {
-        result.push(item);
-      }
-    });
-  })(arr);
+### 递归
+```js
+function flat (arr) {
+  let result = [];
+  for(let i = 0; i < arr.length; i++) {
+    const item = arr[i];
+    if(item instanceof Array) {
+      result = result.concat(...flat(item));
+    } else {
+      result.push(item);
+    }
+  }
   return result;
 }
 ```
-#### 隐式类型转换
-主要考察数组`toString()`、`valueOf()`方法的使用
-```
+
+### 隐式类型转换
+主要考察数组`toString()`、`valueOf()`方法的使用，注意这种方式转换之后的数组元素变为字符串。
+
+```js
 // 借用数组的toString方法
-function flatten (arr) {
+function flat (arr) {
   var str = arr.toString();
   return str.split(',');
 }
@@ -37,29 +33,34 @@ function flatten (arr) {
 Array.prototype.valueOf = function() {
   return this.join(',')
 };
-function flatten2 (arr) {
+
+function flat2 (arr) {
   var str = arr.valueOf();
   return str.split(',');
 }
 ```
-#### Generator
-考察ES6中Generator函数的使用，以及返回值作为一个遍历器对象的使用，以及数组...(扩展运算符)的使用。
-```
-function *_flatten (arr) {
+
+### Generator
+考察ES6中Generator函数的使用，以及返回值作为一个遍历器对象的使用。
+
+```js
+function *flat (arr) {
   for(let i = 0; i < arr.length; i++) {
     const item = arr[i];
     if(Array.isArray(item)) {
-      yield *_flatten(item);
+      yield *flat(item);
     } else {
       yield item;
     }
   }
 }
-const flatten = arr => [..._flatten(arr)];
+const res = [...flat(arr)];
 ```
-#### Symbol.iterator
-考察ES6中Symbol.iterator的使用
-```
+
+### Symbol.iterator
+考察ES6中 `Symbol.iterator` 的使用
+
+```js
 Array.prototype[Symbol.iterator] = function () {
   let arr = [].concat(this);
   let first = function (arr) {
@@ -83,7 +84,7 @@ Array.prototype[Symbol.iterator] = function () {
   };
 }
 
-const flatten = arr => {
+const flat = arr => {
   let res = [];
   for(let i of arr) {
     res.push(i);
@@ -91,8 +92,10 @@ const flatten = arr => {
   return res.join(',').split(',');
 };
 ```
+
 或者通过generator函数+递归实现
-```
+
+```js
 Array.prototype[Symbol.iterator] = function* (array) {
  let arr = array || this;
  let sel = arguments.callee;
@@ -110,18 +113,21 @@ Array.prototype[Symbol.iterator] = function* (array) {
 var arr = [1, [2, [3, [4]], '5']];
 console.log([...arr]);
 ```
-#### ...扩展运算符
-```
-function flatten(arr) {
-  var arr;
+
+### ...扩展运算符
+```js
+function flat(arr) {
+  let arr;
   while (arr.some(v => Array.isArray(v))) {
     arr = [].concat(...arr);
   }
   return arr;
 }
 ```
-#### Array.prototype.flat()
-`flat()`是ES6中新增的数组方法，该方法返回一个新数组，对原数据没有影响。
-```
+
+### Array.prototype.flat()
+`flat()` 是ES6中新增的数组方法，该方法返回一个新数组，对原数据没有影响。
+
+```js
 [1, [2, [3, [4]], 5]].flat(Infinity);
 ```
