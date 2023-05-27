@@ -72,10 +72,10 @@ HTML称为超文本标记语言`Hyper Text Markup Language`，是一种标识性
 ## 行内元素有哪些？块级元素有哪些？ 空(void)元素有那些？
 CSS规范规定，每个元素都有display属性，确定该元素的类型，每个元素都有默认的display值，比如div默认display属性值为“block”，成为“块级”元素；span默认display属性值为“inline”，是“行内”元素。
 
-- 行内元素有：a b span img input select strong
-- 块级元素有：div ul ol li dl dt dd h1 h2 h3 h4 h5 h6 p
-- 知名的空元素：<br> <hr> <img> <input> <link> <meta>
-- 少见的空元素：<area> <base> <col> <command> <embed> <keygen> <param> <source> <track> <wbr>
+- 行内元素有：a b span img input select strong strong button label select
+- 块级元素有：div section article aside header footer ul ol li dl dt dd h1~h6 p blockquote
+- 知名的空元素：br hr img input link meta
+- 少见的空元素：area base col command embed keygen param source track wbr
 
 ## 常见浏览器兼容性问题？
 - 浏览器默认的margin和padding不同。解决方案是加一个全局的`*{margin:0;padding:0;}`来统一。

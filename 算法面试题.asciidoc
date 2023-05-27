@@ -1,9 +1,7 @@
 :toc:
 
-## 扁平化嵌套数组 
-将数组 [1, [2, [3, [4]], 5]] 转化为 [1, 2, 3, 4, 5]
-
-https://leetcode.cn/problems/flatten-deeply-nested-array/[leetcode]
+## 扁平化嵌套数组 https://leetcode.cn/problems/flatten-deeply-nested-array/[leetcode]
+> 将数组 [1, [2, [3, [4]], 5]] 转化为 [1, 2, 3, 4, 5]
 
 ### 递归
 ```js
